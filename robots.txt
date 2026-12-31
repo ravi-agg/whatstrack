@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ravi98132.github.io/whatstrack/sitemap.xml
+Sitemap: https://ravi-agg.github.io/whatstrack/sitemap.xml

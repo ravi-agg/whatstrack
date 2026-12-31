@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Opening WhatsApp…</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #07111a;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 20px;
+    }
+    .box {
+      background: #0f1b28;
+      border: 1px solid #283c52;
+      border-radius: 14px;
+      padding: 28px 24px;
+      max-width: 420px;
+      width: 100%;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 14px;
+      background: #25d366;
+      color: #052e16;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .muted { color: #94a3b8; font-size: 0.9rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2 id="statusTitle">Connecting to WhatsApp…</h2>
+    <p class="muted" id="statusSub">Detecting source channel and opening chat.</p>
+    <a id="fallbackLink" class="btn" href="https://ravi98132.github.io/whatstrack/">Continue to WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function detectPlatform(explicitSrc) {
+        if (explicitSrc && explicitSrc.trim()) {
+          return explicitSrc.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+        }
+        const ua = (navigator.userAgent || "").toLowerCase();
+        const ref = (document.referrer || "").toLowerCase();
+
+        // 1. In-app browser User-Agent detection (highest accuracy on mobile social apps)
+        if (ua.includes("instagram")) return "IG-AUTO";
+        if (ua.includes("fban") || ua.includes("fbav") || ua.includes("fb_iab")) return "FB-AUTO";
+        if (ua.includes("linkedinapp")) return "LINKEDIN-AUTO";
+        if (ua.includes("snapchat")) return "SNAP-AUTO";
+        if (ua.includes("twitter") || ua.includes("x-client")) return "X-AUTO";
+
+        // 2. HTTP Referrer detection (desktop & external web clicks)
+        if (ref.includes("instagram.com") || ref.includes("l.instagram.com")) return "IG-AUTO";
+        if (ref.includes("facebook.com") || ref.includes("fb.com") || ref.includes("l.facebook.com") || ref.includes("lm.facebook.com")) return "FB-AUTO";
+        if (ref.includes("youtube.com") || ref.includes("youtu.be") || ref.includes("m.youtube.com")) return "YT-AUTO";
+        if (ref.includes("google.")) return "GOOGLE-AUTO";
+        if (ref.includes("linkedin.com")) return "LINKEDIN-AUTO";
+        if (ref.includes("t.co") || ref.includes("x.com") || ref.includes("twitter.com")) return "X-AUTO";
+
+        // 3. Fallback when opened directly via camera QR scan or direct bookmark
+        return "DIRECT-QR";
+      }
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const encoded = params.get("p") || "";
+        const explicitSrc = params.get("src") || "";
+
+        if (!encoded) {
+          document.getElementById("statusTitle").textContent = "Invalid WhatsTrack Link";
+          document.getElementById("statusSub").textContent = "Create your free universal tracking link on WhatsTrack.";
+          return;
+        }
+
+        const jsonStr = decodeURIComponent(escape(atob(encoded)));
+        const data = JSON.parse(jsonStr);
+        const phone = String(data.n || "").replace(/[^\d]/g, "");
+        const baseMsg = String(data.m || "Hi").trim();
+        const sourceTag = detectPlatform(explicitSrc);
+
+        const finalMsg = `${baseMsg} [Ref: ${sourceTag}]`;
+        const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(finalMsg)}`;
+
+        const link = document.getElementById("fallbackLink");
+        link.href = waUrl;
+        document.getElementById("statusSub").textContent = `Source detected: ${sourceTag}. Redirecting…`;
+        window.location.replace(waUrl);
+      } catch (err) {
+        document.getElementById("statusTitle").textContent = "Unable to open link";
+        document.getElementById("statusSub").textContent = "Please regenerate your link on WhatsTrack.";
+      }
+    })();
+  </script>
+</body>
+</html>

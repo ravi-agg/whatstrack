@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsTrack — Free Click-to-WhatsApp Link, QR &amp; Lead Attribution Tracker</title>
+  <meta name="description" content="Free Click-to-WhatsApp campaign link generator, QR code builder, and lead attribution ROI tracker for Indian small businesses, clinics, and digital marketers. Zero API cost." />
+  <meta name="keywords" content="whatsapp link generator, click to whatsapp attribution, whatsapp qr code generator, track whatsapp leads free, whatsapp marketing roi india" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ravi98132.github.io/whatstrack/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="WhatsTrack — Free WhatsApp Campaign Link, QR &amp; Attribution Tracker" />
+  <meta property="og:description" content="Know exactly which Instagram Reel, Meta Ad, Google Maps listing, or QR poster brought each WhatsApp lead—without paying for WhatsApp Business API." />
+  <meta property="og:url" content="https://ravi98132.github.io/whatstrack/" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="WhatsTrack — Free WhatsApp Attribution &amp; QR Tool" />
+  <meta name="twitter:description" content="Generate multi-channel WhatsApp tracking links, QR codes, and ROI attribution reports 100% free in your browser." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "WhatsTrack",
+        "url": "https://ravi98132.github.io/whatstrack/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Forever Plan",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Cloud Sync (Coming Soon)",
+            "price": "1",
+            "priceCurrency": "USD"
+          }
+        ],
+        "description": "Free browser-based Click-to-WhatsApp campaign link, QR code, and lead attribution tracker with zero WhatsApp Business API fees."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does WhatsTrack track WhatsApp lead sources without the paid WhatsApp API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WhatsTrack embeds a clean reference tag inside the pre-filled WhatsApp message for each marketing channel (such as [Ref: IG-REEL] or [Ref: META-AD]). When customers message you, you immediately see which channel drove the lead and can analyze total leads and ROI inside WhatsTrack."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my WhatsApp number or customer data uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. WhatsTrack runs 100% locally in your browser using client-side JavaScript and localStorage."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #07111a;
+      --surface: #0f1b28;
+      --surface-2: #162638;
+      --border: #283c52;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --wa: #25d366;
+      --wa-dark: #052e16;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 26px 18px 64px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+    }
+    .brand { font-size: 1.4rem; font-weight: 800; }
+    .brand span { color: var(--wa); }
+    .pill {
+      display: inline-block;
+      background: rgba(37, 211, 102, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .hero { text-align: center; margin-bottom: 26px; }
+    h1 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.2; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); max-width: 720px; margin: 0 auto; font-size: 1rem; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    .panel h2 { font-size: 1.2rem; margin-bottom: 12px; color: var(--text); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input, textarea, select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+
+    .channels-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+    .ch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .ch-chip input { width: auto; }
+
+    .btn {
+      display: inline-block;
+      background: var(--wa);
+      color: var(--wa-dark);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { filter: brightness(1.07); }
+    .btn-blue { background: var(--accent); color: #082f49; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .link-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .link-card h3 { font-size: 1rem; color: var(--wa); margin-bottom: 6px; }
+    .link-url {
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-all;
+      background: var(--bg);
+      padding: 8px;
+      border-radius: 7px;
+      margin-bottom: 10px;
+    }
+    .qr-wrap {
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+    }
+    th { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .price-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .price-card.pro { border-color: var(--accent); }
+    .price-tag { font-size: 1.7rem; font-weight: 800; margin: 6px 0 10px; }
+    .price-card ul { margin-left: 18px; color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    .price-card li { margin-bottom: 4px; }
+
+    .stars { display: flex; gap: 6px; margin: 8px 0 12px; }
+    .star-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 1.25rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .star-btn.active { color: var(--gold); border-color: var(--gold); }
+    .review-list { display: grid; gap: 10px; margin-top: 14px; }
+    .review-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Whats<span>Track</span></div>
+      <div class="pill">Zero WhatsApp API Cost · 100% Free Core Tool</div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <h1>Click-to-WhatsApp Link, QR &amp; Lead Attribution Tracker</h1>
+        <p class="subtitle">
+          Know exactly which <strong>Instagram Reel, Meta Ad, Google Maps listing, or Shop QR</strong> brought every WhatsApp inquiry—built for Indian small businesses, clinics, and digital marketers.
+        </p>
+      </div>
+
+      <!-- STEP 1: Multi-Channel Link & QR Generator -->
+      <section class="panel" aria-labelledby="gen-heading">
+        <h2 id="gen-heading">1. Generate Multi-Channel Tracking Links &amp; QR Codes</h2>
+        <div class="form-grid">
+          <div>
+            <label for="waPhone">WhatsApp Number (with Country Code, e.g. 919876543210)</label>
+            <input type="tel" id="waPhone" placeholder="919876543210" />
+          </div>
+          <div>
+            <label for="waBrand">Business / Offer Name</label>
+            <input type="text" id="waBrand" placeholder="e.g. Digital Marketing Consultation" />
+          </div>
+          <div>
+            <label for="waBaseMsg">Base Pre-Filled Message</label>
+            <input type="text" id="waBaseMsg" value="Hi, I would like to know more about" />
+          </div>
+        </div>
+
+        <label>Select Channels to Track:</label>
+        <div class="channels-box" id="channelsBox">
+          <label class="ch-chip"><input type="checkbox" value="IG-BIO" checked /> Instagram Bio</label>
+          <label class="ch-chip"><input type="checkbox" value="IG-REEL" checked /> Instagram Reel</label>
+          <label class="ch-chip"><input type="checkbox" value="META-AD" checked /> Meta / FB Ad</label>
+          <label class="ch-chip"><input type="checkbox" value="GOOGLE-MAPS" checked /> Google Business Profile</label>
+          <label class="ch-chip"><input type="checkbox" value="YOUTUBE" /> YouTube</label>
+          <label class="ch-chip"><input type="checkbox" value="SHOP-QR" /> Print / Poster QR</label>
+        </div>
+
+        <button type="button" class="btn" id="generateBtn">Generate Tracking Links &amp; QR Pack</button>
+        <div id="linksOutput" class="links-grid"></div>
+      </section>
+
+      <!-- STEP 2: Lead Attribution & ROI Parser -->
+      <section class="panel" aria-labelledby="attr-heading">
+        <h2 id="attr-heading">2. Parse WhatsApp Leads &amp; Calculate Channel Attribution</h2>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 10px;">
+          Paste incoming WhatsApp messages or inquiry notes containing <code>[Ref: ...]</code> tags below to get an instant channel-wise breakdown (processed 100% locally in your browser).
+        </p>
+        <textarea id="leadsInput" placeholder="Example:
+Hi, I would like to know more about Consultation [Ref: IG-REEL]
+Hi, I would like to know more about Consultation [Ref: META-AD]
+Hi, I would like to know more about Consultation [Ref: GOOGLE-MAPS]"></textarea>
+        <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-blue" id="parseLeadsBtn">Analyze Lead Sources</button>
+          <button type="button" class="btn btn-outline" id="exportCsvBtn" style="display: none;">Export Attribution CSV</button>
+        </div>
+        <div id="attributionResult"></div>
+      </section>
+
+      <!-- STEP 3: Real-Time User Ratings & Feedback -->
+      <section class="panel" aria-labelledby="rating-heading">
+        <h2 id="rating-heading">3. Rate WhatsTrack (Live Community Feedback)</h2>
+        <p id="ratingSummary" style="color: var(--muted); font-size: 0.9rem;">No ratings submitted in this browser yet — be the first to leave feedback.</p>
+        <div class="stars" id="starPicker" role="radiogroup" aria-label="Rate WhatsTrack 1 to 5 stars">
+          <button type="button" class="star-btn" data-val="1">★</button>
+          <button type="button" class="star-btn" data-val="2">★</button>
+          <button type="button" class="star-btn" data-val="3">★</button>
+          <button type="button" class="star-btn" data-val="4">★</button>
+          <button type="button" class="star-btn" data-val="5">★</button>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label for="reviewerName">Your Name (Optional)</label>
+            <input type="text" id="reviewerName" placeholder="e.g. Aman / Local Business Owner" />
+          </div>
+          <div>
+            <label for="reviewComment">Feedback / Feature Request</label>
+            <input type="text" id="reviewComment" placeholder="What worked well or what should we add?" />
+          </div>
+        </div>
+        <button type="button" class="btn" id="submitReviewBtn">Submit Rating</button>
+        <div id="reviewsList" class="review-list"></div>
+      </section>
+
+      <!-- STEP 4: Pricing (Free Core + $1/month Pro Roadmap) -->
+      <section class="panel" aria-labelledby="pricing-heading">
+        <h2 id="pricing-heading">4. Simple, Honest Pricing</h2>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <h3>Free Forever</h3>
+            <div class="price-tag">$0 <span style="font-size: 0.9rem; color: var(--muted);">/ month</span></div>
+            <ul>
+              <li>Unlimited WhatsApp tracking links</li>
+              <li>Unlimited QR code downloads</li>
+              <li>Client-side lead attribution parser &amp; CSV export</li>
+              <li>Zero WhatsApp API charges</li>
+            </ul>
+            <a href="#gen-heading" class="btn">Start Using Free</a>
+          </div>
+          <div class="price-card pro">
+            <h3>WhatsTrack Pro <span class="pill" style="margin-left: 6px;">Coming Soon</span></h3>
+            <div class="price-tag">$1 <span style="font-size: 0.9rem; color: var(--muted);">/ month (~₹85/mo)</span></div>
+            <ul>
+              <li>Cloud-synced team lead dashboard</li>
+              <li>Custom branded short URLs (hide raw number)</li>
+              <li>Automated Google Sheets &amp; Meta CAPI webhook</li>
+              <li>Priority support for agencies &amp; clinics</li>
+            </ul>
+            <button type="button" class="btn btn-blue" id="waitlistBtn">Join $1/mo Early Access</button>
+            <div id="waitlistMsg" style="font-size: 0.84rem; color: #86efac; margin-top: 8px;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Built as an open-source marketing utility by <a href="https://github.com/Ravi98132" target="_blank" rel="noopener">Ravi Aggarwal</a> ·
+      <a href="https://github.com/Ravi98132/whatstrack" target="_blank" rel="noopener">Source on GitHub</a>
+    </footer>
+  </div>
+
+  <!-- Lightweight QR Code library (with clean fallback if offline) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="whatstrack.js"></script>
+</body>
+</html>

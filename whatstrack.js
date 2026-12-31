@@ -1,0 +1,242 @@
+/**
+ * WhatsTrack — Client-Side Click-to-WhatsApp Link, QR & Attribution Engine
+ */
+
+(function () {
+  "use strict";
+
+  const waPhone = document.getElementById("waPhone");
+  const waBrand = document.getElementById("waBrand");
+  const waBaseMsg = document.getElementById("waBaseMsg");
+  const channelsBox = document.getElementById("channelsBox");
+  const generateBtn = document.getElementById("generateBtn");
+  const linksOutput = document.getElementById("linksOutput");
+
+  const leadsInput = document.getElementById("leadsInput");
+  const parseLeadsBtn = document.getElementById("parseLeadsBtn");
+  const exportCsvBtn = document.getElementById("exportCsvBtn");
+  const attributionResult = document.getElementById("attributionResult");
+
+  const starPicker = document.getElementById("starPicker");
+  const ratingSummary = document.getElementById("ratingSummary");
+  const reviewerName = document.getElementById("reviewerName");
+  const reviewComment = document.getElementById("reviewComment");
+  const submitReviewBtn = document.getElementById("submitReviewBtn");
+  const reviewsList = document.getElementById("reviewsList");
+
+  const waitlistBtn = document.getElementById("waitlistBtn");
+  const waitlistMsg = document.getElementById("waitlistMsg");
+
+  const STORAGE_KEY = "whatstrack_reviews_v1";
+  let selectedRating = 5;
+  let lastParsedCounts = {};
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function sanitizePhone(raw) {
+    return String(raw || "").replace(/[^\d]/g, "");
+  }
+
+  function buildWhatsAppUrl(phone, baseMsg, brand, channelCode) {
+    const cleanPhone = sanitizePhone(phone);
+    const offer = brand.trim() ? ` ${brand.trim()}` : "";
+    const msg = `${baseMsg.trim()}${offer} [Ref: ${channelCode}]`;
+    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+  }
+
+  generateBtn.addEventListener("click", () => {
+    const phone = sanitizePhone(waPhone.value);
+    if (phone.length < 8) {
+      alert("Please enter a valid WhatsApp number with country code (e.g. 919876543210).");
+      waPhone.focus();
+      return;
+    }
+
+    const selected = Array.from(channelsBox.querySelectorAll("input:checked")).map((cb) => cb.value);
+    if (selected.length === 0) {
+      alert("Please select at least one marketing channel.");
+      return;
+    }
+
+    linksOutput.innerHTML = "";
+    selected.forEach((channel, idx) => {
+      const url = buildWhatsAppUrl(phone, waBaseMsg.value, waBrand.value, channel);
+      const card = document.createElement("div");
+      card.className = "link-card";
+      const qrId = `qr-${idx}-${Date.now()}`;
+
+      card.innerHTML = `
+        <h3>${escapeHtml(channel)}</h3>
+        <div class="qr-wrap" id="${qrId}"></div>
+        <div class="link-url">${escapeHtml(url)}</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-blue copy-btn">Copy Link</button>
+          <a class="btn btn-outline" href="${escapeHtml(url)}" target="_blank" rel="noopener">Test Link</a>
+          <button type="button" class="btn btn-outline dl-qr-btn">Download QR</button>
+        </div>
+      `;
+      linksOutput.appendChild(card);
+
+      const qrContainer = document.getElementById(qrId);
+      if (typeof window.QRCode === "function") {
+        new window.QRCode(qrContainer, {
+          text: url,
+          width: 128,
+          height: 128,
+          colorDark: "#07111a",
+          colorLight: "#ffffff",
+        });
+      } else {
+        qrContainer.innerHTML = `<span style="color:#07111a;font-size:12px;">QR ready online</span>`;
+      }
+
+      card.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        try {
+          await navigator.clipboard.writeText(url);
+          e.target.textContent = "Copied!";
+          setTimeout(() => (e.target.textContent = "Copy Link"), 1500);
+        } catch {
+          prompt("Copy your tracking link:", url);
+        }
+      });
+
+      card.querySelector(".dl-qr-btn").addEventListener("click", () => {
+        const canvas = qrContainer.querySelector("canvas");
+        const img = qrContainer.querySelector("img");
+        const src = canvas ? canvas.toDataURL("image/png") : img ? img.src : null;
+        if (!src) {
+          alert("QR image is not available offline.");
+          return;
+        }
+        const a = document.createElement("a");
+        a.href = src;
+        a.download = `whatstrack-${channel.toLowerCase()}.png`;
+        a.click();
+      });
+    });
+  });
+
+  parseLeadsBtn.addEventListener("click", () => {
+    const raw = leadsInput.value.trim();
+    if (!raw) {
+      attributionResult.innerHTML = `<p style="color:#fda4af;margin-top:10px;">Please paste at least one WhatsApp inquiry line containing [Ref: CHANNEL].</p>`;
+      exportCsvBtn.style.display = "none";
+      return;
+    }
+
+    const lines = raw.split(/\r?\n/).filter((l) => l.trim().length > 0);
+    const counts = {};
+    const refRegex = /\[Ref:\s*([A-Za-z0-9_-]+)\s*\]/i;
+
+    lines.forEach((line) => {
+      const match = line.match(refRegex);
+      const key = match ? match[1].toUpperCase() : "UNTRACKED (Direct)";
+      counts[key] = (counts[key] || 0) + 1;
+    });
+
+    lastParsedCounts = counts;
+    const total = lines.length;
+    const rows = Object.entries(counts)
+      .sort((a, b) => b[1] - a[1])
+      .map(([ch, count]) => {
+        const share = ((count * 100) / total).toFixed(1);
+        return `<tr><td><strong>${escapeHtml(ch)}</strong></td><td>${count}</td><td>${share}%</td></tr>`;
+      })
+      .join("");
+
+    attributionResult.innerHTML = `
+      <table>
+        <thead><tr><th>Channel / Ref Tag</th><th>Leads</th><th>Share</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <p style="margin-top:8px;color:var(--muted);font-size:0.85rem;">Total Inquiries Analyzed: <strong>${total}</strong></p>
+    `;
+    exportCsvBtn.style.display = "inline-block";
+  });
+
+  exportCsvBtn.addEventListener("click", () => {
+    const entries = Object.entries(lastParsedCounts);
+    if (entries.length === 0) return;
+    const csv = ["Channel,Leads", ...entries.map(([k, v]) => `"${k}",${v}`)].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "whatstrack-attribution.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  function loadReviews() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function renderReviews() {
+    const reviews = loadReviews();
+    if (reviews.length === 0) {
+      ratingSummary.textContent = "No ratings submitted in this browser yet — be the first to leave feedback.";
+      reviewsList.innerHTML = "";
+      return;
+    }
+    const avg = (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1);
+    ratingSummary.innerHTML = `Average Rating: <strong>${avg} / 5</strong> (${reviews.length} local review${reviews.length > 1 ? "s" : ""})`;
+    reviewsList.innerHTML = reviews
+      .slice()
+      .reverse()
+      .map(
+        (r) => `
+      <div class="review-item">
+        <div style="color:var(--gold);font-weight:700;">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}
+          <span style="color:var(--text);margin-left:8px;">${escapeHtml(r.name || "Anonymous")}</span>
+        </div>
+        <div style="color:var(--muted);margin-top:4px;">${escapeHtml(r.comment || "Rated WhatsTrack")}</div>
+      </div>`
+      )
+      .join("");
+  }
+
+  function paintStars(val) {
+    starPicker.querySelectorAll(".star-btn").forEach((btn) => {
+      const n = Number(btn.dataset.val);
+      btn.classList.toggle("active", n <= val);
+    });
+  }
+
+  starPicker.querySelectorAll(".star-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedRating = Number(btn.dataset.val);
+      paintStars(selectedRating);
+    });
+  });
+
+  submitReviewBtn.addEventListener("click", () => {
+    const reviews = loadReviews();
+    reviews.push({
+      rating: selectedRating,
+      name: reviewerName.value.trim(),
+      comment: reviewComment.value.trim(),
+      createdAt: new Date().toISOString(),
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
+    reviewerName.value = "";
+    reviewComment.value = "";
+    renderReviews();
+  });
+
+  waitlistBtn.addEventListener("click", () => {
+    waitlistMsg.textContent = "Early Access noted! Pro ($1/mo) will launch with Razorpay/Stripe cloud sync soon.";
+  });
+
+  paintStars(selectedRating);
+  renderReviews();
+})();

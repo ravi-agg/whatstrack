@@ -79,18 +79,27 @@
       try {
         const params = new URLSearchParams(window.location.search);
         const encoded = params.get("p") || "";
+        const directPhone = params.get("n") || "";
+        const directMsg = params.get("m") || "";
         const explicitSrc = params.get("src") || "";
 
-        if (!encoded) {
+        let phone = "";
+        let baseMsg = "Hi";
+
+        if (directPhone) {
+          phone = String(directPhone).replace(/[^\d]/g, "");
+          baseMsg = String(directMsg || "Hi").trim();
+        } else if (encoded) {
+          const jsonStr = decodeURIComponent(escape(atob(encoded)));
+          const data = JSON.parse(jsonStr);
+          phone = String(data.n || "").replace(/[^\d]/g, "");
+          baseMsg = String(data.m || "Hi").trim();
+        } else {
           document.getElementById("statusTitle").textContent = "Invalid WhatsTrack Link";
           document.getElementById("statusSub").textContent = "Create your free universal tracking link on WhatsTrack.";
           return;
         }
 
-        const jsonStr = decodeURIComponent(escape(atob(encoded)));
-        const data = JSON.parse(jsonStr);
-        const phone = String(data.n || "").replace(/[^\d]/g, "");
-        const baseMsg = String(data.m || "Hi").trim();
         const sourceTag = detectPlatform(explicitSrc);
 
         const finalMsg = `${baseMsg} [Ref: ${sourceTag}]`;

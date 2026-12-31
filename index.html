@@ -345,12 +345,23 @@
         <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 10px;">
           Paste incoming WhatsApp messages or inquiry notes containing <code>[Ref: ...]</code> tags below to get an instant channel-wise breakdown (processed 100% locally in your browser).
         </p>
+        <div class="form-grid" style="margin-bottom: 10px;">
+          <div>
+            <label for="totalSpend">Total Ad Spend (Optional, ₹ or $)</label>
+            <input type="number" id="totalSpend" min="0" placeholder="e.g. 5000" />
+          </div>
+          <div>
+            <label for="totalRevenue">Total Sales Revenue (Optional, ₹ or $)</label>
+            <input type="number" id="totalRevenue" min="0" placeholder="e.g. 25000" />
+          </div>
+        </div>
         <textarea id="leadsInput" placeholder="Example:
-Hi, I would like to know more about Consultation [Ref: IG-REEL]
-Hi, I would like to know more about Consultation [Ref: META-AD]
-Hi, I would like to know more about Consultation [Ref: GOOGLE-MAPS]"></textarea>
+Hi, I would like to know more about Consultation [Ref: IG-AUTO]
+Hi, I would like to know more about Consultation [Ref: FB-AUTO]
+Hi, I would like to know more about Consultation [Ref: DIRECT-QR]"></textarea>
         <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-blue" id="parseLeadsBtn">Analyze Lead Sources</button>
+          <button type="button" class="btn btn-blue" id="parseLeadsBtn">Analyze Lead Sources &amp; ROI</button>
+          <button type="button" class="btn btn-outline" id="sampleDemoBtn">Try Sample Demo</button>
           <button type="button" class="btn btn-outline" id="exportCsvBtn" style="display: none;">Export Attribution CSV</button>
         </div>
         <div id="attributionResult"></div>

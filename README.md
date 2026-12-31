@@ -1,6 +1,6 @@
 # WhatsTrack — Free Click-to-WhatsApp Link, QR & Lead Attribution Tracker
 
-**Live Tool:** https://ravi98132.github.io/whatstrack/
+**Live Tool:** https://ravi-agg.github.io/whatstrack/
 
 WhatsTrack is an open-source, client-side marketing attribution tool for small businesses, clinics, and digital marketers who close leads on WhatsApp without paying for expensive WhatsApp Business API CRMs.
 

@@ -56,7 +56,7 @@
     const cleanPhone = sanitizePhone(phone);
     const offer = brand.trim() ? ` ${brand.trim()}` : "";
     const msg = `${baseMsg.trim()}${offer}`;
-    return `https://ravi98132.github.io/whatstrack/go.html?n=${cleanPhone}&m=${encodeURIComponent(msg)}`;
+    return `https://ravi-agg.github.io/whatstrack/go.html?n=${cleanPhone}&m=${encodeURIComponent(msg)}`;
   }
 
   genUniversalBtn.addEventListener("click", () => {

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WhatsTrack — Free Click-to-WhatsApp Link, QR &amp; Lead Attribution Tracker</title>
-  <meta name="description" content="Free Click-to-WhatsApp campaign link generator, QR code builder, and lead attribution ROI tracker for Indian small businesses, clinics, and digital marketers. Zero API cost." />
-  <meta name="keywords" content="whatsapp link generator, click to whatsapp attribution, whatsapp qr code generator, track whatsapp leads free, whatsapp marketing roi india" />
+  <title>WhatsTrack — 1 Universal Smart WhatsApp Link &amp; QR Auto-Detector (Free)</title>
+  <meta name="description" content="Create ONE smart WhatsApp link &amp; QR code that auto-detects Instagram, Facebook, YouTube, Google &amp; QR scans—plus multi-channel links &amp; lead attribution ROI. 100% free, zero API cost." />
+  <meta name="keywords" content="single whatsapp link auto detect instagram facebook youtube, smart whatsapp qr code generator, click to whatsapp attribution, whatsapp link generator free, track whatsapp leads india" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ravi98132.github.io/whatstrack/" />
 
@@ -278,15 +278,15 @@
 
     <main>
       <div class="hero">
-        <h1>Click-to-WhatsApp Link, QR &amp; Lead Attribution Tracker</h1>
+        <h1>1 Universal Smart WhatsApp Link &amp; QR Auto-Detector</h1>
         <p class="subtitle">
-          Know exactly which <strong>Instagram Reel, Meta Ad, Google Maps listing, or Shop QR</strong> brought every WhatsApp inquiry—built for Indian small businesses, clinics, and digital marketers.
+          Use <strong>ONE single link or QR code</strong> across Instagram, Facebook, YouTube &amp; Google—WhatsTrack automatically detects where the user came from and tags your WhatsApp chat with zero API fees.
         </p>
       </div>
 
-      <!-- STEP 1: Multi-Channel Link & QR Generator -->
+      <!-- STEP 1: Universal Smart Link + Multi-Channel Link & QR Generator -->
       <section class="panel" aria-labelledby="gen-heading">
-        <h2 id="gen-heading">1. Generate Multi-Channel Tracking Links &amp; QR Codes</h2>
+        <h2 id="gen-heading">1. Generate Universal Smart Link / QR (or Channel Pack)</h2>
         <div class="form-grid">
           <div>
             <label for="waPhone">WhatsApp Number (with Country Code, e.g. 919876543210)</label>
@@ -302,7 +302,12 @@
           </div>
         </div>
 
-        <label>Select Channels to Track:</label>
+        <div style="margin-bottom: 14px;">
+          <button type="button" class="btn" id="genUniversalBtn">Generate 1 Universal Auto-Detect Link &amp; QR</button>
+        </div>
+        <div id="universalOutput" style="margin-bottom: 18px;"></div>
+
+        <label>Or Generate Separate Manual Channel Links (Optional):</label>
         <div class="channels-box" id="channelsBox">
           <label class="ch-chip"><input type="checkbox" value="IG-BIO" checked /> Instagram Bio</label>
           <label class="ch-chip"><input type="checkbox" value="IG-REEL" checked /> Instagram Reel</label>
@@ -312,7 +317,7 @@
           <label class="ch-chip"><input type="checkbox" value="SHOP-QR" /> Print / Poster QR</label>
         </div>
 
-        <button type="button" class="btn" id="generateBtn">Generate Tracking Links &amp; QR Pack</button>
+        <button type="button" class="btn btn-outline" id="generateBtn">Generate Channel-Specific Links &amp; QR Pack</button>
         <div id="linksOutput" class="links-grid"></div>
       </section>
 

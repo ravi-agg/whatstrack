@@ -9,6 +9,8 @@
   const waBrand = document.getElementById("waBrand");
   const waBaseMsg = document.getElementById("waBaseMsg");
   const channelsBox = document.getElementById("channelsBox");
+  const genUniversalBtn = document.getElementById("genUniversalBtn");
+  const universalOutput = document.getElementById("universalOutput");
   const generateBtn = document.getElementById("generateBtn");
   const linksOutput = document.getElementById("linksOutput");
 
@@ -49,6 +51,74 @@
     const msg = `${baseMsg.trim()}${offer} [Ref: ${channelCode}]`;
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
   }
+
+  function buildUniversalUrl(phone, baseMsg, brand) {
+    const cleanPhone = sanitizePhone(phone);
+    const offer = brand.trim() ? ` ${brand.trim()}` : "";
+    const msg = `${baseMsg.trim()}${offer}`;
+    const payload = JSON.stringify({ n: cleanPhone, m: msg });
+    const encoded = btoa(unescape(encodeURIComponent(payload)));
+    return `https://ravi98132.github.io/whatstrack/go.html?p=${encodeURIComponent(encoded)}`;
+  }
+
+  genUniversalBtn.addEventListener("click", () => {
+    const phone = sanitizePhone(waPhone.value);
+    if (phone.length < 8) {
+      alert("Please enter a valid WhatsApp number with country code (e.g. 919876543210).");
+      waPhone.focus();
+      return;
+    }
+
+    const url = buildUniversalUrl(phone, waBaseMsg.value, waBrand.value);
+    const qrId = `qr-universal-${Date.now()}`;
+    universalOutput.innerHTML = `
+      <div class="link-card" style="border-color: var(--wa);">
+        <h3>1 Universal Smart Link &amp; QR (Auto-Detects IG / FB / YT / Google / QR)</h3>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
+          Paste this ONE link across Instagram, Facebook, YouTube, or Google—WhatsTrack automatically tags <code>[Ref: IG-AUTO]</code>, <code>[Ref: FB-AUTO]</code>, <code>[Ref: YT-AUTO]</code>, <code>[Ref: GOOGLE-AUTO]</code>, or <code>[Ref: DIRECT-QR]</code>.
+        </p>
+        <div class="qr-wrap" id="${qrId}"></div>
+        <div class="link-url">${escapeHtml(url)}</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn copy-uni-btn">Copy Universal Link</button>
+          <a class="btn btn-outline" href="${escapeHtml(url)}" target="_blank" rel="noopener">Test Redirect</a>
+          <button type="button" class="btn btn-outline dl-uni-qr-btn">Download Universal QR</button>
+        </div>
+      </div>
+    `;
+
+    const qrContainer = document.getElementById(qrId);
+    if (typeof window.QRCode === "function") {
+      new window.QRCode(qrContainer, {
+        text: url,
+        width: 144,
+        height: 144,
+        colorDark: "#07111a",
+        colorLight: "#ffffff",
+      });
+    }
+
+    universalOutput.querySelector(".copy-uni-btn").addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText(url);
+        e.target.textContent = "Copied!";
+        setTimeout(() => (e.target.textContent = "Copy Universal Link"), 1500);
+      } catch {
+        prompt("Copy your universal link:", url);
+      }
+    });
+
+    universalOutput.querySelector(".dl-uni-qr-btn").addEventListener("click", () => {
+      const canvas = qrContainer.querySelector("canvas");
+      const img = qrContainer.querySelector("img");
+      const src = canvas ? canvas.toDataURL("image/png") : img ? img.src : null;
+      if (!src) return;
+      const a = document.createElement("a");
+      a.href = src;
+      a.download = "whatstrack-universal-qr.png";
+      a.click();
+    });
+  });
 
   generateBtn.addEventListener("click", () => {
     const phone = sanitizePhone(waPhone.value);

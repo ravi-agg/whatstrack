@@ -56,9 +56,7 @@
     const cleanPhone = sanitizePhone(phone);
     const offer = brand.trim() ? ` ${brand.trim()}` : "";
     const msg = `${baseMsg.trim()}${offer}`;
-    const payload = JSON.stringify({ n: cleanPhone, m: msg });
-    const encoded = btoa(unescape(encodeURIComponent(payload)));
-    return `https://ravi98132.github.io/whatstrack/go.html?p=${encodeURIComponent(encoded)}`;
+    return `https://ravi98132.github.io/whatstrack/go.html?n=${cleanPhone}&m=${encodeURIComponent(msg)}`;
   }
 
   genUniversalBtn.addEventListener("click", () => {
@@ -75,7 +73,8 @@
       <div class="link-card" style="border-color: var(--wa);">
         <h3>1 Universal Smart Link &amp; QR (Auto-Detects IG / FB / YT / Google / QR)</h3>
         <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
-          Paste this ONE link across Instagram, Facebook, YouTube, or Google—WhatsTrack automatically tags <code>[Ref: IG-AUTO]</code>, <code>[Ref: FB-AUTO]</code>, <code>[Ref: YT-AUTO]</code>, <code>[Ref: GOOGLE-AUTO]</code>, or <code>[Ref: DIRECT-QR]</code>.
+          <strong>Link:</strong> Paste in Instagram Bio, Facebook, YouTube &amp; Ads · <strong>QR Code:</strong> Print on Posters, Visiting Cards &amp; Shop Counter.<br/>
+          Auto-tags <code>[Ref: IG-AUTO]</code>, <code>[Ref: FB-AUTO]</code>, <code>[Ref: YT-AUTO]</code>, <code>[Ref: GOOGLE-AUTO]</code>, or <code>[Ref: DIRECT-QR]</code>.
         </p>
         <div class="qr-wrap" id="${qrId}"></div>
         <div class="link-url">${escapeHtml(url)}</div>
